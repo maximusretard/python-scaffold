@@ -3,11 +3,13 @@
 Minimal Python scaffold using `uv` for dependency management and a simple readiness check script.
 
 ## Requirements
+
 - Ubuntu (native or WSL)
 - Python >= 3.12
 - uv (install below)
 
 ## Quickstart
+
 ```sh
 # Verify Python & install if necessary:
 python3 --version || sudo apt install python3
@@ -33,12 +35,15 @@ env PYTHONPATH=src uv run python -m app.cli.example
 ```
 
 ## Adding dependencies later
+
 ```sh
 uv add <package>
 ```
+
 This updates `pyproject.toml`. Then `uv` will resolve and use them automatically.
 
 ## Testing
+
 ```sh
 # Manually
 env PYTHONPATH=src uv run python -m unittest -v
@@ -46,10 +51,12 @@ env PYTHONPATH=src uv run python -m unittest -v
 # Or, use wrapper shell script (Preferred):
 ./run-tests
 ```
+
 Note: unittest discovery looks for files named `test*.py`.
 
 ## Project layout
-```
+
+```plaintext
 .
 ├── .env.example
 ├── .gitignore
@@ -72,20 +79,25 @@ Note: unittest discovery looks for files named `test*.py`.
     ├── test_settings.py
     └── test_smoke.py
 ```
+
 You may add new scripts (modules) as `./src/<package>/<sub>/<module>.py`, then run them with `./run <package>.<sub>.<module>`.
 
 ## Environment
-- Define your variables in `.env`. Example:
+
+Define your variables in `.env`. Example:
+
 ```sh
 APP_NAME=banana
 ```
+
 Configuration is loaded with `pydantic-settings`. A `.env` file is discovered by searching the current working directory and its parents; OS environment variables take precedence.
 
 Do **NOT** commit the `.env` file to source control. It is gitignored by default.
 
 ## IDE Integration
 
-For WSL + VS Code:
+**For WSL + VS Code:**
+
 - Install VS Code in Windows
 - Install the [WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) within VS Code
 - Open WSL terminal and run `code .` from the root of the project folder
