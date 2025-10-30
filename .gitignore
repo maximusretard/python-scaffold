@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+.env
+
+# OS junk
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Other
+.aider*
