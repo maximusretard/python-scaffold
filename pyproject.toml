@@ -1,14 +1,11 @@
 [project]
-name = "app-scripts"
+name = "python-scaffold"
 version = "0.1.0"
 description = "Bare-bones Python scripts scaffold using uv, pyproject.toml, and .env"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "Proprietary" }
-dependencies = [
-    "pydantic-settings>=2.4",
-    "colorama>=0.4.6",
-]
+license = { text = "MIT" }
+dependencies = ["pydantic-settings>=2.4", "colorama>=0.4.6"]
 
 [tool.uv]
 # No special configuration needed for this minimal setup.
