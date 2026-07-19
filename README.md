@@ -4,34 +4,28 @@ Minimal Python scaffold using `uv` for dependency management and a simple readin
 
 ## Requirements
 
-- Ubuntu (native or WSL)
-- Python >= 3.12
-- uv (install below)
+- `Ubuntu` (native or WSL, otherwise adapt commands below as necessary)
+- `Python` >= 3.12
+- `uv` (install below)
 
 ## Quickstart
 
 ```sh
 # Verify Python & install if necessary:
-python3 --version || sudo apt install python3
-python3 -m ensurepip --version || sudo apt install python3-pip
-pipx --version || pip install --user pipx
+sudo apt install python3 python3-pip pipx
+pipx ensurepath
 
-# Install uv per https://docs.astral.sh/uv/getting-started/installation/
-# Option 1:
+# Install `uv` per `https://docs.astral.sh/uv/getting-started/installation/`
+# E.g.:
 pipx install uv
-# Option 2:
-curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Initialize local .env:
 cp .env.example .env
 
-# Check readiness & run scripts:
-env PYTHONPATH=src uv run python -m app.cli.doctor
-env PYTHONPATH=src uv run python -m app.cli.example
-
-# Or, use wrapper shell script (Preferred):
-./run app.cli.doctor
-./run app.cli.example
+# Run modules using wrapper shell script:
+./run.sh app.cli.doctor
+./run.sh app.cli.example
+./run.sh app.cli.<other_script> --optional-args
 ```
 
 ## Adding dependencies later
@@ -45,11 +39,8 @@ This updates `pyproject.toml`. Then `uv` will resolve and use them automatically
 ## Testing
 
 ```sh
-# Manually
-env PYTHONPATH=src uv run python -m unittest -v
-
-# Or, use wrapper shell script (Preferred):
-./run-tests
+# Use wrapper shell script:
+./test-runner.sh
 ```
 
 Note: unittest discovery looks for files named `test*.py`.
@@ -63,8 +54,8 @@ Note: unittest discovery looks for files named `test*.py`.
 ├── LICENSE
 ├── README.md
 ├── pyproject.toml         # Dependency configuration
-├── run                    # Wrapper to run modules via uv
-├── run-tests              # Wrapper to run test suite
+├── run.sh                 # Wrapper to run modules via uv
+├── test-runner.sh         # Wrapper to run test suite
 ├── uv.lock                # Locked dependency versions
 ├── src
 │   └── app
@@ -80,7 +71,7 @@ Note: unittest discovery looks for files named `test*.py`.
     └── test_smoke.py
 ```
 
-You may add new scripts (modules) as `./src/<package>/<sub>/<module>.py`, then run them with `./run <package>.<sub>.<module>`.
+You may add new scripts (modules) as `./src/<package>/<sub>/<module>.py`, then run them with `./run.sh <package>.<sub>.<module>`.
 
 ## Environment
 
@@ -101,6 +92,6 @@ Do **NOT** commit the `.env` file to source control. It is gitignored by default
 - Install VS Code in Windows
 - Install the [WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) within VS Code
 - Open WSL terminal and run `code .` from the root of the project folder
-- Run at least one project script (e.g., `./run app.cli.doctor`) to initialize `.venv` folder and install dependencies
+- Run at least one project script (e.g., `./run.sh app.cli.doctor`) to initialize `.venv` folder and install dependencies
 - VS Code will automatically detect the new Python virtual environment and prompt to use it
 - (Further reading: [https://code.visualstudio.com/docs/remote/wsl](https://code.visualstudio.com/docs/remote/wsl))

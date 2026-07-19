@@ -17,3 +17,7 @@ __pycache__/
 
 # Other
 .aider*
+/*.bundle
+temp/
+temp_*
+TEMP_*

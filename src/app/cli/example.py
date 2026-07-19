@@ -50,6 +50,7 @@ def main() -> int:
     for color_func in (black, blue, cyan, green, magenta, red, white, yellow):
         color_name = color_func.__name__
         print(f"{color_func(color_name)}", end=' ')
+    print()
 
     return 0
 
